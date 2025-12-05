@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Conference Ticket Generator</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      text-align: center;
+      padding: 20px;
+    }
+    form, #ticket {
+      background: white;
+      padding: 20px;
+      margin: 20px auto;
+      border-radius: 10px;
+      width: 300px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    input, button {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #007BFF;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    #ticket {
+      display: none;
+      text-align: left;
+    }
+    #ticket h2 {
+      color: #007BFF;
+    }
+  </style>
+</head>
+<body>
+  <h1>Conference Ticket Generator</h1>
+
+  <!-- Registration Form -->
+  <form id="regForm">
+    <input type="text" id="name" placeholder="Full Name" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <button type="submit">Generate Ticket</button>
+  </form>
+
+  <!-- Ticket Template -->
+  <div id="ticket">
+    <h2>🎟 Conference 2025 Ticket</h2>
+    <p><b>Name:</b> <span id="ticketName"></span></p>
+    <p><b>Email:</b> <span id="ticketEmail"></span></p>
+    <p><b>Date:</b> Sept 20, 2025</p>
+    <p><b>Venue:</b> Tech Hall, Accra</p>
+    <button onclick="downloadTicket()">Download Ticket</button>
+  </div>
+
+  <script>
+    const form = document.getElementById("regForm");
+    const ticket = document.getElementById("ticket");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("ticketName").textContent = document.getElementById("name").value;
+      document.getElementById("ticketEmail").textContent = document.getElementById("email").value;
+      ticket.style.display = "block";
+    });
+
+    async function downloadTicket() {
+      const ticketElement = document.getElementById("ticket");
+      const canvas = await html2canvas(ticketElement);
+      const imgData = canvas.toDataURL("image/png");
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF();
+      pdf.addImage(imgData, "PNG", 10, 10, 190, 100);
+      pdf.save("Conference_Ticket.pdf");
+    }
+  </script>
+</body>
+</html>
